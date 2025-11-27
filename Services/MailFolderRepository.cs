@@ -33,7 +33,7 @@ namespace MailUserFoldersQueryFunctionApp.Services
 
             try
             {
-                _telemetry.TrackEvent("MailFolder.Fetch.Start", new() { { "OrgUserId", orgUserId } });
+                _telemetry.TrackEvent("MailFolder.Fetch.Start", new Dictionary<string, string> { { "OrgUserId", orgUserId } });
                 var folders = await conn.QueryAsync<MailFolder>(sql, new { OrgUserId = orgUserId });
                 var folderList = folders?.ToList() ?? new List<MailFolder>();
                 _telemetry.TrackMetric("MailFolder.Count", folderList.Count);
@@ -43,7 +43,7 @@ namespace MailUserFoldersQueryFunctionApp.Services
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching mail folders for OrgUser {OrgUserId}", orgUserId);
-                _telemetry.TrackException(ex, new() { { "OrgUserId", orgUserId } });
+                _telemetry.TrackException(ex, new Dictionary<string, string> { { "OrgUserId", orgUserId } });
                 throw;
             }
         }

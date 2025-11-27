@@ -31,15 +31,15 @@ namespace MailUserFoldersQueryFunctionApp.Services
 
             try
             {
-                _telemetry.TrackEvent("OrgUser.Fetch.Start", new() { { "UserId", userId } });
+                _telemetry.TrackEvent("OrgUser.Fetch.Start", new Dictionary<string, string> { { "UserId", userId } });
                 var user = await conn.QuerySingleOrDefaultAsync<OrgUser>(sql, new { UserId = userId });
-                _telemetry.TrackEvent("OrgUser.Fetch.Success", new() { { "UserId", userId }, { "Found", (user != null).ToString() } });
+                _telemetry.TrackEvent("OrgUser.Fetch.Success", new Dictionary<string, string> { { "UserId", userId }, { "Found", (user != null).ToString() } });
                 return user;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error fetching OrgUser with ID {UserId}", userId);
-                _telemetry.TrackException(ex, new() { { "UserId", userId } });
+                _telemetry.TrackException(ex, new Dictionary<string, string> { { "UserId", userId } });
                 throw;
             }
         }
