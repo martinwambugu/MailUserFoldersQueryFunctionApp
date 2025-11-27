@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace MailUserFoldersQueryFunctionApp.Models
+﻿namespace MailUserFoldersQueryFunctionApp.Models
 {
-    internal class RequestModel
+    /// <summary>  
+    /// Represents the payload for the GetUserWithMailFolders request.  
+    /// </summary>  
+    public class RequestModel
     {
+        /// <summary>The unique user identifier for which data should be retrieved.</summary>  
+        public string UserId { get; set; } = default!;
     }
 }
