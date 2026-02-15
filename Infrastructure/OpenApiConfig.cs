@@ -1,4 +1,4 @@
-﻿using Microsoft.Azure.WebJobs.Extensions.OpenApi.Core.Abstractions;
+using Microsoft.Azure.WebJobs.Extensions.OpenApi.Core.Abstractions;
 using Microsoft.Azure.WebJobs.Extensions.OpenApi.Core.Enums;
 using Microsoft.Extensions.Configuration;
 using Microsoft.OpenApi.Models;
@@ -38,16 +38,30 @@ namespace MailUserFoldersQueryFunctionApp.Infrastructure
                 }
             };
 
-#if DEBUG
-            Servers = new List<OpenApiServer> 
+            var serverUrl = configuration["OpenApi:ServerUrl"];
+            if (!string.IsNullOrWhiteSpace(serverUrl))
             {
-                new OpenApiServer { Url = "http://localhost:7149", Description = "Local Development" },
-            };
+                Servers = new List<OpenApiServer>
+                {
+                    new OpenApiServer { Url = serverUrl.TrimEnd('/'), Description = "Configured server" },
+                };
+            }
+#if DEBUG
+            else
+            {
+                Servers = new List<OpenApiServer>
+                {
+                    new OpenApiServer { Url = "http://localhost:7071/service/mailuserfoldersqueryfunction/api", Description = "Local Development" },
+                };
+            }
 #else
-             Servers = new List<OpenApiServer> 
-             {  
-                new OpenApiServer { Url = "https://MailUserFoldersQueryFunctionApp.azurewebsites.net", Description = "Azure Deployment" }
-             };  
+            else
+            {
+                Servers = new List<OpenApiServer>
+                {
+                    new OpenApiServer { Url = "https://MailUserFoldersQueryFunctionApp.azurewebsites.net", Description = "Azure Deployment" },
+                };
+            }
 #endif
 
             // ✅ Ensure SecurityDocumentFilter is registered so security schemes are injected  

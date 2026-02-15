@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 
+
 namespace MailUserFoldersQueryFunctionApp.Infrastructure
 {
     public static class SwaggerAuthDefinitions

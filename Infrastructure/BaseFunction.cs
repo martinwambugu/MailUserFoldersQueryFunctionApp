@@ -1,7 +1,7 @@
-﻿using Microsoft.Azure.Functions.Worker.Http;
+using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.Logging;
 using MailUserFoldersQueryFunctionApp.Interfaces;
-using System.Collections.Generic;
+using MailUserFoldersQueryFunctionApp.DTOs;
 using System.Net;
 using System.Threading.Tasks;
 
@@ -56,7 +56,7 @@ namespace MailUserFoldersQueryFunctionApp.Infrastructure
         protected async Task<HttpResponseData> BadRequest(HttpRequestData req, string message)
         {
             var resp = req.CreateResponse(HttpStatusCode.BadRequest);
-            await resp.WriteAsJsonAsync(new { error = message });
+            await resp.WriteAsJsonAsync(new ErrorResponse { Error = message });
             return resp;
         }
 
@@ -66,7 +66,7 @@ namespace MailUserFoldersQueryFunctionApp.Infrastructure
         protected async Task<HttpResponseData> NotFound(HttpRequestData req, string message)
         {
             var resp = req.CreateResponse(HttpStatusCode.NotFound);
-            await resp.WriteAsJsonAsync(new { error = message });
+            await resp.WriteAsJsonAsync(new ErrorResponse { Error = message });
             return resp;
         }
 
@@ -76,7 +76,7 @@ namespace MailUserFoldersQueryFunctionApp.Infrastructure
         protected async Task<HttpResponseData> Forbidden(HttpRequestData req, string message)
         {
             var resp = req.CreateResponse(HttpStatusCode.Forbidden);
-            await resp.WriteAsJsonAsync(new { error = message });
+            await resp.WriteAsJsonAsync(new ErrorResponse { Error = message });
             return resp;
         }
 
@@ -86,7 +86,7 @@ namespace MailUserFoldersQueryFunctionApp.Infrastructure
         protected async Task<HttpResponseData> Conflict(HttpRequestData req, string message)
         {
             var resp = req.CreateResponse(HttpStatusCode.Conflict);
-            await resp.WriteAsJsonAsync(new { error = message });
+            await resp.WriteAsJsonAsync(new ErrorResponse { Error = message });
             return resp;
         }
 
@@ -96,7 +96,7 @@ namespace MailUserFoldersQueryFunctionApp.Infrastructure
         protected async Task<HttpResponseData> Unauthorized(HttpRequestData req, string message)
         {
             var resp = req.CreateResponse(HttpStatusCode.Unauthorized);
-            await resp.WriteAsJsonAsync(new { error = message });
+            await resp.WriteAsJsonAsync(new ErrorResponse { Error = message });
             return resp;
         }
 
@@ -106,7 +106,7 @@ namespace MailUserFoldersQueryFunctionApp.Infrastructure
         protected async Task<HttpResponseData> InternalServerError(HttpRequestData req, string message)
         {
             var resp = req.CreateResponse(HttpStatusCode.InternalServerError);
-            await resp.WriteAsJsonAsync(new { error = message });
+            await resp.WriteAsJsonAsync(new ErrorResponse { Error = message });
             return resp;
         }
 

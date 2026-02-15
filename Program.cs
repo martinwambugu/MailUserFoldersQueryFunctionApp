@@ -159,6 +159,7 @@ var host = new HostBuilder()
         // Infrastructure Layer Registrations  
         // -----------------------------------------------------  
         builder.Services.AddScoped<IDbConnectionFactory, DbConnectionFactory>();
+        builder.Services.AddSingleton<RetryPolicyService>();
 
         //   
         // -----------------------------------------------------  
